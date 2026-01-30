@@ -429,12 +429,22 @@ func (svg *SVG) Image(x int, y int, w int, h int, link string, s ...string) {
 	svg.printf(`<image %s %s %s`, dim(x, y, w, h), href(link), endstyle(s, emptyclose))
 }
 
+func (svg *SVG) text(x int, y int, t string, cl string, s ...string) {
+	svg.printf(`<text %s %s %s`, class(cl), loc(x, y), endstyle(s, ">"))
+	xml.Escape(svg.Writer, []byte(t))
+	svg.println(`</text>`)
+}
+
 // Text places the specified text, t at x,y according to the style specified in s
 // Standard Reference: http://www.w3.org/TR/SVG11/text.html#TextElement
 func (svg *SVG) Text(x int, y int, t string, s ...string) {
-	svg.printf(`<text %s %s`, loc(x, y), endstyle(s, ">"))
-	xml.Escape(svg.Writer, []byte(t))
-	svg.println(`</text>`)
+	svg.text(x, y, t, "", s...)
+}
+
+// TextWithClass places the specified text, t with class cl at x,y according to the style specified in s
+// Standard Reference: http://www.w3.org/TR/SVG11/text.html#TextElement
+func (svg *SVG) TextWithClass(x int, y int, t string, cl string, s ...string) {
+	svg.text(x, y, t, cl, s...)
 }
 
 // Textspan begins text, assuming a tspan will be included, end with TextEnd()
@@ -1090,6 +1100,14 @@ func ptag(x int, y int) string { return fmt.Sprintf(`<path d="M%s`, coord(x, y))
 
 // loc returns the x and y coordinate attributes
 func loc(x int, y int) string { return fmt.Sprintf(`x="%d" y="%d"`, x, y) }
+
+// loc returns the x and y coordinate attributes
+func class(c string) string {
+	if c == "" {
+		return ""
+	}
+	return fmt.Sprintf(`class="%s"`, c)
+}
 
 // delta returns the dx and dy coordinate attributes
 func delta(dx int, dy int) string {
