@@ -301,6 +301,12 @@ func (svg *SVG) Circle(x int, y int, r int, s ...string) {
 	svg.printf(`<circle cx="%d" cy="%d" r="%d" %s`, x, y, r, endstyle(s, emptyclose))
 }
 
+// CircleF centered at x,y, with radius r, with optional style.
+// Standard Reference: http://www.w3.org/TR/SVG11/shapes.html#CircleElement
+func (svg *SVG) CircleF(x float64, y float64, r float64, s ...string) {
+	svg.printf(`<circle cx="%f" cy="%f" r="%f" %s`, x, y, r, endstyle(s, emptyclose))
+}
+
 // Ellipse centered at x,y, centered at x,y with radii w, and h, with optional style.
 // Standard Reference: http://www.w3.org/TR/SVG11/shapes.html#EllipseElement
 func (svg *SVG) Ellipse(x int, y int, w int, h int, s ...string) {
