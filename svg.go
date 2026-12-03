@@ -164,6 +164,10 @@ func (svg *SVG) Style(scriptype string, data ...string) {
 // Standard Reference: http://www.w3.org/TR/SVG11/struct.html#GElement
 func (svg *SVG) Gstyle(s string) { svg.println(group("style", s)) }
 
+// Gclass begins a group, with the specified class.
+// Standard Reference: http://www.w3.org/TR/SVG11/struct.html#GElement
+func (svg *SVG) Gclass(cl string) { svg.println(group("class", cl)) }
+
 // Gtransform begins a group, with the specified transform
 // Standard Reference: http://www.w3.org/TR/SVG11/coords.html#TransformAttribute
 func (svg *SVG) Gtransform(s string) { svg.println(group("transform", s)) }
